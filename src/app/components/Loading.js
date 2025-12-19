@@ -1,0 +1,11 @@
+// src/app/components/Loading.js
+export default function Loading() {
+  return (
+    <div className="min-h-screen bg-[#Fdfbf8] flex items-center justify-center">
+      <div className="text-center">
+        <div className="w-16 h-16 border-4 border-gray-200 border-t-black rounded-full animate-spin mx-auto mb-4"></div>
+        <p className="text-gray-500 text-sm uppercase tracking-widest">Loading...</p>
+      </div>
+    </div>
+  );
+}
