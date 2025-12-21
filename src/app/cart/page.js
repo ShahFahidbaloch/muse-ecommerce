@@ -1,4 +1,3 @@
-// src/app/cart/page.js
 "use client";
 
 import { useCart } from "@/app/context/CartContext";
@@ -9,12 +8,10 @@ import Image from "next/image";
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, subtotal } = useCart();
 
-  // Calculations
   const shippingCost = subtotal > 200 ? 0 : 20;
   const discount = subtotal > 500 ? 50 : 0;
   const total = subtotal + shippingCost - discount;
 
-  // --- SCENARIO 1: EMPTY CART ---
   if (cart.length === 0) {
     return (
       <div className="min-h-screen bg-[#Fdfbf8] flex flex-col items-center justify-center pt-20 px-4 text-center">
@@ -25,7 +22,6 @@ export default function CartPage() {
           Looks like you have not added anything to your bag yet.
         </p>
 
-        {/* Call to Action: Go back to Products */}
         <Link
           href="/products"
           className="bg-black text-white py-4 px-10 uppercase tracking-widest text-xs font-bold hover:bg-gray-800 transition transform hover:-translate-y-1"
@@ -36,9 +32,8 @@ export default function CartPage() {
     );
   }
 
-  // --- SCENARIO 2: ACTIVE CART ---
   return (
-    <div className="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen bg-[#Fdfbf8] text-gray-900">
+    <div className="pt-32 pb-20 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen bg-[#Fdfbf8] text-gray-900">
       {/* Back Navigation */}
       <div className="mb-10">
         <Link
@@ -54,21 +49,21 @@ export default function CartPage() {
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* --- LEFT: CART ITEMS LIST --- */}
-        <div className="lg:col-span-2 space-y-8 border rounded-3xl border-gray-800 p-10">
+        {/* LEFT: ITEMS */}
+        <div className="lg:col-span-2 space-y-8 border rounded-3xl border-gray-800 p-6 sm:p-10">
           {cart.map((item) => (
             <div
               key={item.id}
-              className="flex gap-6 border-b border-gray-200 pb-8"
+              className="flex flex-col sm:flex-row gap-6 border-b border-gray-200 pb-8"
             >
               {/* Image */}
-              <div className="w-28 h-36 bg-gray-100 relative shrink-0 p-2">
+              <div className="w-32 h-40 bg-gray-100 relative shrink-0 p-2 mx-auto sm:mx-0">
                 {item.image && (
                   <Image
                     src={getStrapiMedia(item.image.url)}
                     alt={item.title}
-                    width={112}
-                    height={144}
+                    width={128}
+                    height={160}
                     className="w-full h-full object-cover p-2"
                     loading="lazy"
                   />
@@ -77,12 +72,12 @@ export default function CartPage() {
 
               {/* Details */}
               <div className="flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-start">
+                <div className="text-center sm:text-left">
+                  <div className="flex justify-between items-start sm:items-center gap-4">
                     <h3 className="text-lg font-medium font-serif">
                       {item.title}
                     </h3>
-                    <p className="font-bold text-lg">
+                    <p className="font-bold text-lg mt-2 sm:mt-0">
                       ${(item.price * item.quantity).toFixed(2)}
                     </p>
                   </div>
@@ -91,9 +86,9 @@ export default function CartPage() {
                   </p>
                 </div>
 
-                {/* Quantity Controls */}
-                <div className="flex items-center justify-between mt-4">
-                  <div className="flex items-center border border-gray-300">
+                {/* Quantity + Remove */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-4 gap-4">
+                  <div className="flex items-center border border-gray-300 self-center sm:self-start">
                     <button
                       onClick={() => updateQuantity(item.id, "decrease")}
                       className="px-4 py-2 hover:bg-gray-100 text-gray-600"
@@ -113,7 +108,7 @@ export default function CartPage() {
 
                   <button
                     onClick={() => removeFromCart(item.id)}
-                    className="text-xs text-red-500 hover:text-red-700 underline uppercase tracking-widest ml-auto"
+                    className="text-xs text-red-500 hover:text-red-700 underline uppercase tracking-widest self-center sm:self-end"
                   >
                     Remove
                   </button>
@@ -123,7 +118,7 @@ export default function CartPage() {
           ))}
         </div>
 
-        {/* --- RIGHT: ORDER SUMMARY (Sticky Card) --- */}
+        {/* RIGHT: SUMMARY */}
         <div className="h-fit">
           <div className="bg-white p-8 rounded-none border border-gray-100 shadow-sm sticky top-32">
             <h2 className="text-lg font-bold uppercase tracking-widest mb-6 border-b border-gray-100 pb-4">
