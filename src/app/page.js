@@ -39,6 +39,8 @@ export default async function Home() {
             <Image
               src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=2073&auto=format&fit=crop"
               alt="Hero Fashion"
+              width={2073}
+              height={1000}
               className="w-full h-full object-cover object-top hover:scale-105 transition duration-[1.5s] ease-out"
             />
           </div>
@@ -106,10 +108,13 @@ export default async function Home() {
       {/* --- BANNER SECTION --- */}
       <section className="relative w-full h-[60vh] bg-gray-900 flex items-center justify-center my-20 overflow-hidden">
         <Image
-          alt={`Banner Image`}
+          alt="Banner Image"
           src="https://cdn.vectorstock.com/i/500p/57/56/shopping-cart-banner-online-store-vector-42935756.jpg"
+          width={1920}
+          height={800}
           className="absolute inset-0 w-full h-full object-cover opacity-60"
         />
+
         <div className="relative z-10 text-center text-white px-4">
           <h2 className="text-4xl md:text-6xl font-serif mb-6">
             The Minimalist Edit
