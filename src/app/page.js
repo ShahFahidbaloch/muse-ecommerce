@@ -107,7 +107,7 @@ export default async function Home() {
       <section className="relative w-full h-[60vh] bg-gray-900 flex items-center justify-center my-20 overflow-hidden">
         <Image
           alt={`Banner Image`}
-          src="https://images.unsplash.com/photo-1485230946086-1d99d529a7d0?q=80&w=2070&auto=format&fit=crop"
+          src="https://cdn.vectorstock.com/i/500p/57/56/shopping-cart-banner-online-store-vector-42935756.jpg"
           className="absolute inset-0 w-full h-full object-cover opacity-60"
         />
         <div className="relative z-10 text-center text-white px-4">
