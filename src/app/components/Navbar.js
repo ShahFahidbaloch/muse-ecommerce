@@ -1,17 +1,36 @@
-// src/components/Navbar.js (IMPROVED)
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from "@/app/context/CartContext";
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import SearchModal from './SearchModal';
+import NProgress from 'nprogress';
+import 'nprogress/nprogress.css';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { cartCount } = useCart();
+  const pathname = usePathname();
+
+  // NProgress configuration
+  useEffect(() => {
+    NProgress.configure({ showSpinner: false });
+  }, []);
+
+  // Detect route changes
+  useEffect(() => {
+    NProgress.done();
+  }, [pathname]);
 
   const closeMenu = () => setIsOpen(false);
+
+  // Handle link clicks with loading
+  const handleLinkClick = () => {
+    NProgress.start();
+    closeMenu();
+  };
 
   return (
     <>
@@ -38,7 +57,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link 
             href="/" 
-            onClick={closeMenu} 
+            onClick={handleLinkClick}
             className="text-3xl font-serif font-bold tracking-tight text-black absolute left-1/2 transform -translate-x-1/2 md:static md:transform-none"
           >
             MUSE.
@@ -46,15 +65,14 @@ export default function Navbar() {
 
           {/* Desktop Links */}
           <div className="hidden md:flex gap-10 text-sm font-bold tracking-widest text-black">
-            <Link href="/" className="hover:text-gray-500 transition">HOME</Link>
-            <Link href="/products" className="hover:text-gray-500 transition">NEW ARRIVALS</Link>
-            <Link href="/about" className="hover:text-gray-500 transition">JOURNAL</Link>
-            <Link href="/contact" className="hover:text-gray-500 transition">CONTACT</Link>
+            <Link href="/" onClick={handleLinkClick} className="hover:text-gray-500 transition">HOME</Link>
+            <Link href="/products" onClick={handleLinkClick} className="hover:text-gray-500 transition">NEW ARRIVALS</Link>
+            <Link href="/about" onClick={handleLinkClick} className="hover:text-gray-500 transition">JOURNAL</Link>
+            <Link href="/contact" onClick={handleLinkClick} className="hover:text-gray-500 transition">CONTACT</Link>
           </div>
 
           {/* Icons */}
           <div className="flex gap-6 items-center z-[110]">
-            {/* Search Icon - Now Functional */}
             <button 
               onClick={() => setIsSearchOpen(true)} 
               className="text-black hover:opacity-60 transition"
@@ -65,8 +83,7 @@ export default function Navbar() {
               </svg>
             </button>
 
-            {/* Cart Icon */}
-            <Link href="/cart" className="text-black relative hover:opacity-60 transition">
+            <Link href="/cart" onClick={handleLinkClick} className="text-black relative hover:opacity-60 transition">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
               </svg>
@@ -86,12 +103,12 @@ export default function Navbar() {
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <Link href="/" onClick={closeMenu} className="hover:text-gray-500">HOME</Link>
-        <Link href="/products" onClick={closeMenu} className="hover:text-gray-500">NEW ARRIVALS</Link>
-        <Link href="/about" onClick={closeMenu} className="hover:text-gray-500">JOURNAL</Link>
-        <Link href="/contact" onClick={closeMenu} className="hover:text-gray-500">CONTACT</Link>
+        <Link href="/" onClick={handleLinkClick} className="hover:text-gray-500">HOME</Link>
+        <Link href="/products" onClick={handleLinkClick} className="hover:text-gray-500">NEW ARRIVALS</Link>
+        <Link href="/about" onClick={handleLinkClick} className="hover:text-gray-500">JOURNAL</Link>
+        <Link href="/contact" onClick={handleLinkClick} className="hover:text-gray-500">CONTACT</Link>
         <div className="h-px w-20 bg-gray-300 my-4"></div>
-        <Link href="/cart" onClick={closeMenu} className="text-base font-normal tracking-widest">
+        <Link href="/cart" onClick={handleLinkClick} className="text-base font-normal tracking-widest">
           CART ({cartCount})
         </Link>
         <button onClick={() => { closeMenu(); setIsSearchOpen(true); }} className="text-base font-normal tracking-widest">
@@ -99,7 +116,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Search Modal */}
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );

@@ -21,6 +21,8 @@ export const metadata = {
   },
   description: "Discover modern silhouettes and refined fabrics. Shop our curated collection of minimalist fashion pieces.",
   keywords: ["fashion", "minimalist clothing", "sustainable fashion", "modern wardrobe"],
+  url: "https://muse-ecommerce.vercel.app",
+    images: ["/og-image.jpg"],
   authors: [{ name: "Muse Fashion" }],
   openGraph: {
     title: "Muse - Timeless Fashion Essentials",
@@ -28,6 +30,11 @@ export const metadata = {
     type: "website",
     locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muse Fashion",
+    description: "Timeless fashion essentials",
+  }
 };
 
 export default function RootLayout({ children }) {
