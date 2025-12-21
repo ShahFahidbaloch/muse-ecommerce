@@ -1,4 +1,3 @@
-// src/app/components/SearchModal.js
 "use client";
 
 import { useState, useEffect } from 'react';

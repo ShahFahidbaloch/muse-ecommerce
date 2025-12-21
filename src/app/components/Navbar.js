@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useCart } from "@/app/context/CartContext";
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import SearchModal from './SearchModal';
+import SearchModal from '@/app/components/SearchModal';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 

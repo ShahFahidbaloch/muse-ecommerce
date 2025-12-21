@@ -1,4 +1,4 @@
-// src/app/components/Loading.js
+
 export default function Loading() {
   return (
     <div className="min-h-screen bg-[#Fdfbf8] flex items-center justify-center">

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { fetchAPI, getStrapiMedia } from "@/app/lib/api"; // Path fixed based on your screenshot
-import AddToCartButton from "@/app/components/AddToCartButton"; // Button Import kiya
+import { fetchAPI, getStrapiMedia } from "@/app/lib/api"; 
+import AddToCartButton from "@/app/components/AddToCartButton";
 import Image from "next/image";
 
 export default async function Home() {
