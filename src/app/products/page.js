@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { fetchAPI, getStrapiMedia } from "@/app/lib/api";
 import Link from "next/link";
 import { Suspense } from "react";
 import Loading from "@/app/components/Loading";
+import { fetchAPI, getStrapiMedia } from "@/app/lib/api";
 
 export const metadata = {
   title: "New Arrivals - Muse",
@@ -11,7 +11,18 @@ export const metadata = {
 
 async function ProductsGrid() {
   const response = await fetchAPI("/products?populate=*");
-  const products = response?.data || [];
+  const rawProducts = response?.data || [];
+
+  const products = rawProducts.map((p) => ({
+    id: p.id,
+    title: p.title,
+    price: p.price,
+    slug: p.slug,
+    imageUrl:
+      p.image?.formats?.small?.url ||
+      p.image?.url ||
+      null,
+  }));
 
   if (!products || products.length === 0) {
     return (
@@ -31,18 +42,16 @@ async function ProductsGrid() {
       {products.map((product) => (
         <div key={product.id} className="group cursor-pointer">
           <div className="relative overflow-hidden w-full aspect-[3/4] mb-4 bg-gray-100">
-            {product.image && (
+            {product.imageUrl && (
               <Link href={`/products/${product.slug}`}>
                 <Image
-                  src={getStrapiMedia(product.image.url)}
+                  src={getStrapiMedia(product.imageUrl)}
                   alt={product.title}
                   width={400}
                   height={500}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   quality={75}
-                  placeholder="blur"
-                  blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNmNWY1ZjUiLz48L3N2Zz4="
                 />
               </Link>
             )}
