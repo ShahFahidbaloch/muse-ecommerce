@@ -4,7 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'muse-backend-production-live.up.railway.app',
+        hostname: 'muse-backend-productions.up.railway.app',
       },
       {
         protocol: 'https',
